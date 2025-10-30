@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Callback, Promise, Async/Await Example</title>
+</head>
+<body>
+  <h2>Callback, Promise, and Async/Await Demo</h2>
+  <p id="output"></p>
+
+  <script>
+    const output = document.getElementById("output");
+
+    function greetUser(name, callback) {
+      output.innerHTML += "Processing callback...<br>";
+      callback(name);
+    }
+
+    greetUser("Ishu", function(name) {
+      output.innerHTML += `Hello, ${name}!<br><br>`;
+    });
+
+
+    function getData(success) {
+      return new Promise((resolve, reject) => {
+        setTimeout(() => {
+          if (success) {
+            resolve(" Data fetched successfully!");
+          } else {
+            reject(" Error fetching data!");
+          }
+        }, 2000);
+      });
+    }
+
+
+    getData(true)
+      .then((message) => {
+        output.innerHTML += `Then: ${message}<br><br>`;
+      })
+      .catch((error) => {
+        output.innerHTML += `Catch: ${error}<br><br>`;
+      });
+
+
+    async function fetchData() {
+      try {
+        const result = await getData(true);
+        output.innerHTML += `Async/Await: ${result}<br>`;
+      } catch (error) {
+        output.innerHTML += `Async/Await Error: ${error}<br>`;
+      }
+    }
+
+    fetchData();
+  </script>
+</body>
+</html>
